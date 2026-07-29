@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2C1E2C22-CCC5-47BC-9075-5C25D74B732A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReynoldsVinPhoneLookup.Core", "src\ReynoldsVinPhoneLookup.Core\ReynoldsVinPhoneLookup.Core.csproj", "{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReynoldsVinPhoneLookup.Core.Tests", "src\ReynoldsVinPhoneLookup.Core.Tests\ReynoldsVinPhoneLookup.Core.Tests.csproj", "{3FD210E3-6027-4815-B686-37EA79E12CE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReynoldsVinPhoneLookup.Windows", "src\ReynoldsVinPhoneLookup.Windows\ReynoldsVinPhoneLookup.Windows.csproj", "{BC00414A-54CF-4750-A043-AD9324FF3BF1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReynoldsVinPhoneLookup.App", "src\ReynoldsVinPhoneLookup.App\ReynoldsVinPhoneLookup.App.csproj", "{A1B2C3D4-1111-4222-8333-444455556666}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3FD210E3-6027-4815-B686-37EA79E12CE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FD210E3-6027-4815-B686-37EA79E12CE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FD210E3-6027-4815-B686-37EA79E12CE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FD210E3-6027-4815-B686-37EA79E12CE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC00414A-54CF-4750-A043-AD9324FF3BF1}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{BC00414A-54CF-4750-A043-AD9324FF3BF1}.Debug|Any CPU.Build.0 = Debug|x64
+		{BC00414A-54CF-4750-A043-AD9324FF3BF1}.Release|Any CPU.ActiveCfg = Release|x64
+		{BC00414A-54CF-4750-A043-AD9324FF3BF1}.Release|Any CPU.Build.0 = Release|x64
+		{A1B2C3D4-1111-4222-8333-444455556666}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{A1B2C3D4-1111-4222-8333-444455556666}.Debug|Any CPU.Build.0 = Debug|x64
+		{A1B2C3D4-1111-4222-8333-444455556666}.Release|Any CPU.ActiveCfg = Release|x64
+		{A1B2C3D4-1111-4222-8333-444455556666}.Release|Any CPU.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C82C0CE8-F52C-4948-9EDE-BB45A0F80D9E} = {2C1E2C22-CCC5-47BC-9075-5C25D74B732A}
+		{3FD210E3-6027-4815-B686-37EA79E12CE4} = {2C1E2C22-CCC5-47BC-9075-5C25D74B732A}
+		{BC00414A-54CF-4750-A043-AD9324FF3BF1} = {2C1E2C22-CCC5-47BC-9075-5C25D74B732A}
+		{A1B2C3D4-1111-4222-8333-444455556666} = {2C1E2C22-CCC5-47BC-9075-5C25D74B732A}
+	EndGlobalSection
+EndGlobal

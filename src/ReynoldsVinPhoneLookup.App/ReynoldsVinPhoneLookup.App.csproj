@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WPF desktop GUI. Requires the .NET Windows Desktop workload to build (Windows only).
+    Cannot be built or verified in a Linux sandbox; written by hand and must be compiled
+    and smoke-tested on a real Windows machine before use.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ReynoldsVinPhoneLookup.App</RootNamespace>
+    <ApplicationIcon></ApplicationIcon>
+    <AssemblyName>Reynolds VIN Phone Lookup</AssemblyName>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ReynoldsVinPhoneLookup.Core\ReynoldsVinPhoneLookup.Core.csproj" />
+    <ProjectReference Include="..\ReynoldsVinPhoneLookup.Windows\ReynoldsVinPhoneLookup.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

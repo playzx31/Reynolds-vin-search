@@ -1,0 +1,20 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Editor/OS
+.vs/
+.vscode/
+.DS_Store
+
+## Runtime artifacts (never commit customer data, logs, or captured screenshots)
+*.received.xlsx
+logs/
+*.log
+*.jsonl
+tessdata/*.traineddata
+
+## Local calibration/settings (machine-specific; do not commit dealership window/coordinate data)
+calibration.json
+settings.json

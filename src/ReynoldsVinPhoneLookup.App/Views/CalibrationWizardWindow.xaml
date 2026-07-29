@@ -1,0 +1,80 @@
+<Window x:Class="ReynoldsVinPhoneLookup.App.Views.CalibrationWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Calibration Wizard" Height="520" Width="640" WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Name="PageTitleText" FontSize="18" FontWeight="Bold" Margin="0,0,0,12" />
+
+        <Grid Grid.Row="1">
+            <!-- Page 0: Excel file -->
+            <StackPanel Name="Page0" Visibility="Visible">
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="Select the Excel spreadsheet you'll be running this calibration and test against." />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Browse..." Padding="8,4" Click="BrowseExcel_Click" />
+                    <TextBox Name="ExcelPathBox" IsReadOnly="True" Margin="0,0,8,0" VerticalContentAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+
+            <!-- Page 1: Navigate Reynolds -->
+            <StackPanel Name="Page1" Visibility="Collapsed">
+                <TextBlock TextWrapping="Wrap" FontSize="14" Text="1. Open Reynolds and log in.&#x0a;2. Navigate to the VIN lookup screen.&#x0a;3. Leave Reynolds positioned where a VIN can be entered.&#x0a;&#x0a;When Reynolds is ready, click Next." />
+            </StackPanel>
+
+            <!-- Page 2: VIN field capture -->
+            <StackPanel Name="Page2" Visibility="Collapsed">
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="Click 'Start capture', then within 5 seconds move your mouse over the Reynolds VIN input field and hold it there. Do not click." />
+                <Button Content="Start 5-second capture" Padding="10,6" HorizontalAlignment="Left" Click="CaptureVinField_Click" />
+                <TextBlock Name="VinCaptureCountdown" FontSize="24" FontWeight="Bold" Margin="0,12,0,0" />
+                <TextBlock Name="VinCaptureResult" TextWrapping="Wrap" Margin="0,12,0,0" />
+            </StackPanel>
+
+            <!-- Page 3: Customer info region -->
+            <StackPanel Name="Page3" Visibility="Collapsed">
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="Click 'Draw region', then drag a rectangle over the customer name / address / phone area on the Reynolds screen (behind the overlay). Press ESC to cancel and retry." />
+                <Button Content="Draw region" Padding="10,6" HorizontalAlignment="Left" Click="CaptureRegion_Click" />
+                <TextBlock Name="RegionCaptureResult" TextWrapping="Wrap" Margin="0,12,0,0" />
+            </StackPanel>
+
+            <!-- Page 4: Return-to-search action -->
+            <StackPanel Name="Page4" Visibility="Collapsed">
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="After reading a phone number, does Reynolds need any action to get back to a clearable VIN field?" />
+                <RadioButton Name="ReturnNoneRadio" Content="No action needed (VIN field remains available)" IsChecked="True" Margin="0,0,0,8" GroupName="ReturnAction" />
+                <RadioButton Name="ReturnKeyRadio" Content="Press a key:" Margin="0,0,0,4" GroupName="ReturnAction" />
+                <TextBox Name="ReturnKeyBox" Width="120" HorizontalAlignment="Left" Margin="24,0,0,8" Text="ESCAPE" />
+                <RadioButton Name="ReturnClickRadio" Content="Click at a captured position" Margin="0,0,0,4" GroupName="ReturnAction" />
+                <Button Content="Capture click position (5s)" Padding="10,6" HorizontalAlignment="Left" Margin="24,0,0,0" Click="CaptureReturnClick_Click" />
+                <TextBlock Name="ReturnClickCountdown" FontSize="24" FontWeight="Bold" Margin="24,8,0,0" />
+                <TextBlock Name="ReturnClickResult" TextWrapping="Wrap" Margin="24,8,0,0" />
+            </StackPanel>
+
+            <!-- Page 5: Test VIN -->
+            <StackPanel Name="Page5" Visibility="Collapsed">
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="Run one real VIN through Reynolds using everything captured above, to confirm it actually works before running a batch." />
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Left" Text="Excel row #: " VerticalAlignment="Center" />
+                    <TextBox Name="TestRowBox" Width="60" Text="2" />
+                </DockPanel>
+                <Button Content="Run Test VIN" Padding="10,6" HorizontalAlignment="Left" Click="RunTestVin_Click" />
+                <TextBlock Name="TestVinResult" TextWrapping="Wrap" Margin="0,12,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Cancel" Padding="10,6" Margin="0,0,8,0" Click="Cancel_Click" />
+            <Button Name="BackButton" Content="Back" Padding="10,6" Margin="0,0,8,0" Click="Back_Click" />
+            <Button Name="NextButton" Content="Next" Padding="10,6" Click="Next_Click" />
+            <Button Name="FinishButton" Content="Finish" Padding="10,6" Visibility="Collapsed" Click="Finish_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

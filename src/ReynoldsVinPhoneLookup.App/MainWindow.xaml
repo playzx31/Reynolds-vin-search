@@ -1,0 +1,106 @@
+<Window x:Class="ReynoldsVinPhoneLookup.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ReynoldsVinPhoneLookup.App.ViewModels"
+        Title="Reynolds VIN Phone Lookup" Height="640" Width="820" MinHeight="560" MinWidth="700">
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Spreadsheet selection -->
+        <GroupBox Grid.Row="0" Header="Spreadsheet" Margin="0,0,0,8">
+            <DockPanel Margin="6">
+                <Button DockPanel.Dock="Right" Content="Select Excel File..." Padding="8,4" Command="{Binding SelectExcelCommand}" />
+                <TextBox Text="{Binding ExcelPath, Mode=OneWay}" IsReadOnly="True" Margin="0,0,8,0" VerticalContentAlignment="Center" />
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Reynolds mode / calibration -->
+        <GroupBox Grid.Row="1" Header="Reynolds" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="6">
+                <CheckBox Content="Use Mock Reynolds (offline testing)" IsChecked="{Binding UseMockReynolds}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <Button Content="Calibrate Reynolds..." Padding="8,4" Command="{Binding CalibrateCommand}" Margin="0,0,8,0" />
+                <Button Content="Inspect Reynolds UI..." Padding="8,4" Command="{Binding InspectUiCommand}" />
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Controls -->
+        <GroupBox Grid.Row="2" Header="Run" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="6">
+                <Button Content="START" Padding="16,6" Margin="0,0,8,0" Command="{Binding StartCommand}" />
+                <Button Content="PAUSE" Padding="16,6" Margin="0,0,8,0" Command="{Binding PauseCommand}" />
+                <Button Content="RESUME" Padding="16,6" Margin="0,0,8,0" Command="{Binding ResumeCommand}" />
+                <Button Content="STOP" Padding="16,6" Margin="0,0,16,0" Command="{Binding StopCommand}" />
+                <Separator Width="1" Margin="0,0,16,0" />
+                <TextBlock Text="Row #:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                <TextBox Text="{Binding TestRowNumber}" Width="50" VerticalContentAlignment="Center" Margin="0,0,8,0" />
+                <Button Content="TEST CURRENT VIN" Padding="12,6" Command="{Binding TestCurrentVinCommand}" />
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Dashboard -->
+        <GroupBox Grid.Row="3" Header="Status" Margin="0,0,0,8">
+            <Grid Margin="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                    <TextBlock Text="Current Row" FontWeight="Bold" />
+                    <TextBlock Text="{Binding CurrentRow}" FontSize="18" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,8,8">
+                    <TextBlock Text="Current VIN" FontWeight="Bold" />
+                    <TextBlock Text="{Binding CurrentVin}" FontSize="18" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,8,8">
+                    <TextBlock Text="Phone Detected" FontWeight="Bold" />
+                    <TextBlock Text="{Binding PhoneDetected}" FontSize="18" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="3" Margin="0,0,0,8">
+                    <TextBlock Text="Status" FontWeight="Bold" />
+                    <TextBlock Text="{Binding StatusText}" FontSize="18" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="Processed / Found / No-Phone" FontWeight="Bold" />
+                    <TextBlock FontSize="16">
+                        <Run Text="{Binding ProcessedCount, Mode=OneWay}" />
+                        <Run Text=" / " />
+                        <Run Text="{Binding PhoneFoundCount, Mode=OneWay}" />
+                        <Run Text=" / " />
+                        <Run Text="{Binding NoPhoneCount, Mode=OneWay}" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,8,0">
+                    <TextBlock Text="Errors" FontWeight="Bold" />
+                    <TextBlock Text="{Binding ErrorCount}" FontSize="16" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,8,0">
+                    <TextBlock Text="Elapsed" FontWeight="Bold" />
+                    <TextBlock Text="{Binding ElapsedTimeText}" FontSize="16" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Activity log -->
+        <GroupBox Grid.Row="4" Header="Activity Log">
+            <ListBox ItemsSource="{Binding ActivityLog}" FontFamily="Consolas" Margin="4" />
+        </GroupBox>
+    </Grid>
+</Window>
